@@ -9,9 +9,11 @@
     "dev": "node scripts/run-electron.js --enable-logging",
     "test": "node --test test",
     "build": "node scripts/run-build.js",
-    "build:win": "node scripts/run-build.js --win portable",
+    "build:win": "node scripts/run-build.js --win nsis portable",
     "build:mac": "node scripts/run-build.js --mac",
-    "build:linux": "node scripts/run-build.js --linux"
+    "build:linux": "node scripts/run-build.js --linux",
+    "build:win:installer": "node scripts/run-build.js --win nsis",
+    "build:win:portable": "node scripts/run-build.js --win portable"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -48,6 +50,12 @@
     "win": {
       "target": [
         {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
           "target": "portable",
           "arch": [
             "x64"
@@ -56,13 +64,25 @@
       ],
       "requestedExecutionLevel": "asInvoker",
       "verifyUpdateCodeSignature": false,
-      "fileAssociations": []
+      "fileAssociations": [],
+      "icon": "assets/chrome.ico"
     },
     "portable": {
       "artifactName": "Open-Cluely.exe"
     },
     "linux": {
       "target": "AppImage"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Open-Cluely",
+      "uninstallDisplayName": "Open-Cluely",
+      "runAfterFinish": true,
+      "artifactName": "Open-Cluely-Setup-${version}.exe"
     }
   },
   "author": "Shubham",

@@ -1,4 +1,4 @@
-name: Build Windows exe
+name: Build Windows installer
 
 on:
   push:
@@ -22,9 +22,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Open-Cluely-win
-          path: dist/Open-Cluely.exe
+          path: |
+            dist/Open-Cluely-Setup-*.exe
+            dist/Open-Cluely.exe
       - name: Attach to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/Open-Cluely.exe
+          files: |
+            dist/Open-Cluely-Setup-*.exe
+            dist/Open-Cluely.exe
